@@ -24,7 +24,7 @@ function load(relativePath, request) {
 }
 
 function execute(request, context) {
-    return JSON.parse(JSON.stringify(load('mcp/chucknorris/chucknorris.js', request).execute('fact', {}, context)));
+    return JSON.parse(JSON.stringify(load('mcp/tool/fact/fact.js', request).execute({}, context)));
 }
 
 test('returns text and structured fact with bounded upstream request', () => {
@@ -93,13 +93,6 @@ test('progress failures propagate without being reported as upstream failures', 
         };
         assert.throws(() => execute(() => ({status: 200, body: '{"value":"A fact"}'}), context), /Progress stream closed/);
     }
-});
-
-test('unknown tool fails before contacting the fact service', () => {
-    const controller = load('mcp/chucknorris/chucknorris.js', () => assert.fail('Unexpected network request'));
-    assert.throws(() => controller.execute('unknown', {}, {
-        progress: () => assert.fail('Unexpected progress report')
-    }), /Unsupported declared tool: unknown/);
 });
 
 test('fact API returns fact and preserves fallback responses', () => {

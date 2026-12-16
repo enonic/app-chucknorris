@@ -1,10 +1,6 @@
 const chucknorris = require('/lib/chucknorris');
 
-exports.execute = function (name, args, context) {
-    if (name !== 'fact') {
-        throw new Error('Unsupported declared tool: ' + name);
-    }
-
+exports.execute = function (args, context) {
     if (context) {
         context.progress(0, 1, 'Fetching a Chuck Norris fact');
     }
